@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Commerce Portal</title>
+  <style>
+    * {margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif;}
+    body {background:#f4f7fb; color:#333;}
+    header {background:#2b6cb0; color:#fff; padding:15px 0; text-align:center;}
+    header h1 {font-size:28px; margin-bottom:8px;}
+    nav ul {display:flex; justify-content:center; list-style:none;}
+    nav ul li {margin:0 15px;}
+    nav ul li a {color:#fff; text-decoration:none; font-weight:500;}
+    nav ul li a:hover {text-decoration:underline;}
+    .container {max-width:900px; margin:20px auto; background:#fff; padding:25px; border-radius:10px; box-shadow:0 0 10px rgba(0,0,0,0.1);}
+    section {display:none;}
+    section.active {display:block;}
+    input, textarea, button {width:100%; padding:10px; margin-top:10px; border-radius:5px; border:1px solid #ccc;}
+    button {background:#2b6cb0; color:#fff; border:none; cursor:pointer; transition:.3s;}
+    button:hover {background:#1e4e8c;}
+    .product {border:1px solid #ddd; padding:10px; border-radius:6px; margin:10px 0;}
+    .product h3 {margin-bottom:5px;}
+    footer {background:#2b6cb0; color:#fff; text-align:center; padding:10px; margin-top:40px;}
+    .flex {display:flex; flex-wrap:wrap; gap:15px;}
+    .half {flex:1 1 45%;}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ShopSmart E-Commerce</h1>
+    <nav>
+      <ul>
+        <li><a href="#" onclick="show('home')">Home</a></li>
+        <li><a href="#" onclick="show('products')">Products</a></li>
+        <li><a href="#" onclick="show('orders')">Orders</a></li>
+        <li><a href="#" onclick="show('wishlist')">Wishlist</a></li>
+        <li><a href="#" onclick="show('contact')">Contact</a></li>
+        <li><a href="#" onclick="show('about')">About</a></li>
+        <li><a href="#" onclick="show('login')">Login</a></li>
+        <li><a href="#" onclick="show('register')">Register</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HOME -->
+  <section id="home" class="active">
+    <div class="container">
+      <h2>Welcome to ShopSmart</h2>
+      <p>Your one-stop shop for electronics and accessories. Browse our catalog and enjoy easy ordering and secure checkout.</p>
+    </div>
+  </section>
+
+  <!-- REGISTER -->
+  <section id="register">
+    <div class="container">
+      <h2>Create Account</h2>
+      <form id="regForm">
+        <input type="text" id="regName" placeholder="Full Name" required />
+        <input type="email" id="regEmail" placeholder="Email" required />
+        <input type="password" id="regPass" placeholder="Password (min 6 chars)" minlength="6" required />
+        <button type="submit">Register</button>
+      </form>
+      <p id="regMsg"></p>
+    </div>
+  </section>
+
+  <!-- LOGIN -->
+  <section id="login">
+    <div class="container">
+      <h2>User Login</h2>
+      <form id="logForm">
+        <input type="email" id="logEmail" placeholder="Email" required />
+        <input type="password" id="logPass" placeholder="Password" required />
+        <button type="submit">Login</button>
+      </form>
+      <p id="logMsg"></p>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section id="products">
+    <div class="container">
+      <h2>Product Catalog</h2>
+      <div class="product">
+        <h3>Smartphone</h3>
+        <p>₹10,000</p>
+        <button onclick="addOrder('Smartphone')">Add to Orders</button>
+        <button onclick="addWish('Smartphone')">Add to Wishlist</button>
+      </div>
+      <div class="product">
+        <h3>Laptop</h3>
+        <p>₹45,000</p>
+        <button onclick="addOrder('Laptop')">Add to Orders</button>
+        <button onclick="addWish('Laptop')">Add to Wishlist</button>
+      </div>
+      <div class="product">
+        <h3>Headphones</h3>
+        <p>₹1,500</p>
+        <button onclick="addOrder('Headphones')">Add to Orders</button>
+        <button onclick="addWish('Headphones')">Add to Wishlist</button>
+      </div>
+      <div class="product">
+        <h3>Smart Watch</h3>
+        <p>₹3,500</p>
+        <button onclick="addOrder('Smart Watch')">Add to Orders</button>
+        <button onclick="addWish('Smart Watch')">Add to Wishlist</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORDERS -->
+  <section id="orders">
+    <div class="container">
+      <h2>Your Orders</h2>
+      <ul id="orderList"></ul>
+    </div>
+  </section>
+
+  <!-- WISHLIST -->
+  <section id="wishlist">
+    <div class="container">
+      <h2>Your Wishlist</h2>
+      <ul id="wishList"></ul>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <h2>Contact & Support</h2>
+      <div class="flex">
+        <div class="half">
+          <h3>Customer Care</h3>
+          <form id="contactForm">
+            <input type="text" id="cname" placeholder="Your Name" required />
+            <input type="email" id="cemail" placeholder="Your Email" required />
+            <textarea id="cmsg" placeholder="Message" required></textarea>
+            <button type="submit">Send Message</button>
+          </form>
+        </div>
+        <div class="half">
+          <h3>Report Issue</h3>
+          <form id="reportForm">
+            <input type="text" id="rtype" placeholder="Issue Type" required />
+            <textarea id="rdetail" placeholder="Describe your issue..." required></textarea>
+            <button type="submit">Submit Report</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <h2>About ShopSmart</h2>
+      <p>ShopSmart is an educational e-commerce project that demonstrates website navigation, input validation, and user interaction with local storage. All data is stored locally for demo purposes.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 ShopSmart E-Commerce | Developed for Project Submission</p>
+  </footer>
+
+  <script>
+    // --- Navigation ---
+    function show(id) {
+      document.querySelectorAll("section").forEach(s => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+    }
+
+    // --- Local storage setup ---
+    let users = JSON.parse(localStorage.getItem("users") || "[]");
+    let orders = JSON.parse(localStorage.getItem("orders") || "[]");
+    let wishlist = JSON.parse(localStorage.getItem("wishlist") || "[]");
+
+    // --- Registration Validation ---
+    document.getElementById("regForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const name = regName.value.trim();
+      const email = regEmail.value.trim();
+      const pass = regPass.value.trim();
+
+      if (!email.includes("@") || pass.length < 6) {
+        regMsg.textContent = "Invalid input! Please check your details.";
+        regMsg.style.color = "red";
+        return;
+      }
+      if (users.find(u => u.email === email)) {
+        regMsg.textContent = "Email already registered!";
+        regMsg.style.color = "red";
+        return;
+      }
+
+      users.push({ name, email, pass });
+      localStorage.setItem("users", JSON.stringify(users));
+      regMsg.textContent = "Registration successful!";
+      regMsg.style.color = "green";
+      e.target.reset();
+    });
+
+    // --- Login Validation ---
+    document.getElementById("logForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const email = logEmail.value.trim();
+      const pass = logPass.value.trim();
+      const user = users.find(u => u.email === email && u.pass === pass);
+
+      if (user) {
+        logMsg.textContent = `Welcome, ${user.name}!`;
+        logMsg.style.color = "green";
+      } else {
+        logMsg.textContent = "Incorrect email or password!";
+        logMsg.style.color = "red";
+      }
+    });
+
+    // --- Orders / Wishlist Management ---
+    function addOrder(item) {
+      orders.push(item);
+      localStorage.setItem("orders", JSON.stringify(orders));
+      renderOrders();
+      alert(item + " added to Orders!");
+    }
+
+    function addWish(item) {
+      wishlist.push(item);
+      localStorage.setItem("wishlist", JSON.stringify(wishlist));
+      renderWish();
+      alert(item + " added to Wishlist!");
+    }
+
+    function renderOrders() {
+      orderList.innerHTML = orders.map(o => `<li>${o}</li>`).join("");
+    }
+    function renderWish() {
+      wishList.innerHTML = wishlist.map(w => `<li>${w}</li>`).join("");
+    }
+
+    // --- Customer Care ---
+    document.getElementById("contactForm").addEventListener("submit", e => {
+      e.preventDefault();
+      alert("Your message has been sent! Thank you for contacting us.");
+      e.target.reset();
+    });
+
+    // --- Report ---
+    document.getElementById("reportForm").addEventListener("submit", e => {
+      e.preventDefault();
+      alert("Report submitted successfully! Our team will review it soon.");
+      e.target.reset();
+    });
+
+    // --- Load data on start ---
+    renderOrders();
+    renderWish();
+  </script>
+</body>
+</html>
